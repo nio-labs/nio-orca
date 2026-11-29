@@ -1,0 +1,22 @@
+{
+  "teacher": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "pods": {
+    "lead": {
+      "gguf": "orca-xxs-lead-70m-q8_0.gguf",
+      "best_val_ppl": 1.4687885129310223
+    },
+    "code-qa": {
+      "gguf": "orca-xxs-code-qa-70m-q8_0.gguf",
+      "best_val_ppl": 16.91920056555929
+    },
+    "docs-summary": {
+      "gguf": "orca-xxs-docs-summary-70m-q8_0.gguf",
+      "best_val_ppl": 20.056177794900293
+    },
+    "explain-simple": {
+      "gguf": "orca-xxs-explain-simple-70m-q8_0.gguf",
+      "best_val_ppl": 13.922717368119875
+    }
+  },
+  "total_elapsed_sec": 4973.7
+}

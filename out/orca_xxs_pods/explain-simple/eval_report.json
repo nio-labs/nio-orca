@@ -1,0 +1,29 @@
+{
+  "pod": "explain-simple",
+  "base_student": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "teacher": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "keep_layers": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    20,
+    22,
+    25,
+    29
+  ],
+  "params": 70793280,
+  "max_steps": 1500,
+  "batch_size": 16,
+  "grad_accum": 4,
+  "alpha_kl": 0.6,
+  "pre_val_loss": 14.903542369992184,
+  "pre_val_ppl": 2968425.8991479054,
+  "best_val_loss": 2.6335218490816534,
+  "best_val_ppl": 13.922717368119875,
+  "elapsed_sec": 1859.4
+}

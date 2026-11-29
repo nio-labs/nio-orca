@@ -1,0 +1,29 @@
+{
+  "pod": "code-qa",
+  "base_student": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "teacher": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "keep_layers": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    20,
+    22,
+    25,
+    29
+  ],
+  "params": 70793280,
+  "max_steps": 4000,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "alpha_kl": 0.7,
+  "pre_val_loss": 15.659198664980886,
+  "pre_val_ppl": 6319803.443838164,
+  "best_val_loss": 3.692852087614592,
+  "best_val_ppl": 40.15922139474944,
+  "elapsed_sec": 1692.4
+}
