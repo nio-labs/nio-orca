@@ -130,6 +130,20 @@ For ultra-constrained devices (IoT boards, Raspberry Pi Zero, legacy hardware) w
 | **Coding & SQL** | *(Intentionally dropped in 15L)* — only trivial 1–2 line shell snippets via `ops-cli` | Python/Rust/TS/Go synthesis, HumanEval/MBPP coding tasks, multi-file refactors, or complex SQL queries |
 | **Memory & Execution** | Sequential 1-pod-at-a-time execution in `nioxxs` (`< 80 MB` Peak RSS, `~386 MiB` total disk) | Simultaneous multi-pod loading (pushes RSS to `~130–155 MB`) |
 
+#### Sample Prompts
+
+**✅ Can Do (Good Fit for `nioxxs orca-xxs`)**
+- `nioxxs orca-xxs "Should I use SQLite or PostgreSQL for a small single-node local app? Give pros and cons."` → routes to `reasoner` → `general` (small decision + pros/cons)
+- `nioxxs orca-xxs "What is a reverse proxy in simple terms?"` → routes to `explain-docs` (plain-English concept explanation)
+- `nioxxs orca-xxs "Fix grammar and make this polite: 'hey send me the report asap i need it today'"` → routes to `writing-edit` (tone & grammar cleanup)
+- `nioxxs orca-xxs "How do I find all .log files larger than 50MB in /var/log?"` → routes to `ops-cli` (quick Linux command)
+
+**❌ Cannot Do (Use `Orca Nano` / `Mini` / `Omni` Instead)**
+- `"Write a lock-free ring buffer in Rust with unit tests"` → requires multi-file/systems code synthesis (`Orca Nano`+)
+- `"Write a SQL query with 4 joins and a window function to rank monthly cohort retention"` → complex SQL is dropped in `15L` (`Orca Nano`+)
+- `"Read this 20-page PDF log dump and find every memory leak across services"` → exceeds short edge context (`max_length=320`)
+- `"What happened in today's stock market?"` → 100% offline with no live web access
+
 ---
 
 ## 📜 License
