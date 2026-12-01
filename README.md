@@ -29,12 +29,11 @@ Most local AI coding models are either too large for everyday laptops or halluci
 | **8** | **`Orca Nano`** (`orca-nano-0.5b-6.5b`) | **`0.5B`** | **`13 pods / 6.5B`** (`~4.9 GB`, `380 MB/pod`) | **`85.37%`** (`140/164`) | **`84.0%`** (`84/100`) | **`~582 MB`** | **`~20 w/s`** |
 | **9** | Stock `Qwen2.5-Coder-7B` (`INT4`) | `7.0B` | `1` pod | `84.15%` (`138/164`) | `84.0%` (`84/100`) | — | — |
 | **10** | **`Orca S`** (`135M` Lead + `0.5B` Pods, `nioxs orca-s`) | **`135M / 0.5B`** | **`135M + 13×0.5B`** (`~5.0 GB`) | **`72.56%`** (`119/164`) | **`74.0%`** (`74/100`) | **`~582 MB`** | **`~20 w/s`** |
-| **11** | **`Orca XS`** (`13× 135M`, `nioxs orca-xs`) | **`135M`** | **`13 pods / 1.76B`** (`~1.3 GB`, `101 MB/pod`) | **`14.63%`** (`24/164`)* | **`26.0%`** (`26/100`)* | **`~333 MB`** | **`~40+ w/s`** |
 
 ### How We Benchmark (Methodology)
 - **Datasets:** Full `openai/openai_humaneval` (`164` tasks) and `google-research-datasets/mbpp` (`sanitized`, `100` tasks), executed in isolated Python subprocesses with a `5s` per-task timeout.
 - **Baselines:** `Qwen2.5-Coder-7B` (`INT4`) was evaluated in the same multi-round harness; \*published Pass@1 baselines (`Qwen2.5-Coder-14B/32B`, `Claude 3.5 Sonnet`) are from official technical reports.
-- **Orca Protocol:** `Orca XS` (`23× 135M` pods + Web Scout & Grounding Guard), `Orca S` (`135M` Lead + `13× 0.5B` Nano Pods), `Orca Nano` (32-round `0.5B` FP16 hybrid), `Orca Mini` (16-round `1.5B` INT4 error-guided), `Orca Pack` (`4× 0.5B` Nano Pod notes + 16-round `1.5B` Lead synthesis/repair), and `Orca Omni` (`2` `0.5B` fast-pass rounds solving `56.71%` HE / `57.0%` MBPP, followed by `16` `1.5B` escalation/repair rounds on remaining failures) use the same error-guided + fresh-restart verification loop that runs in `nioxs` (`--verify`).
+- **Orca Protocol:** `Orca S` (`135M` Lead + `13× 0.5B` Nano Pods), `Orca Nano` (32-round `0.5B` FP16 hybrid), `Orca Mini` (16-round `1.5B` INT4 error-guided), `Orca Pack` (`4× 0.5B` Nano Pod notes + 16-round `1.5B` Lead synthesis/repair), and `Orca Omni` (`2` `0.5B` fast-pass rounds solving `56.71%` HE / `57.0%` MBPP, followed by `16` `1.5B` escalation/repair rounds on remaining failures) use the same error-guided + fresh-restart verification loop that runs in `nioxs` (`--verify`).
 
 ---
 
@@ -101,6 +100,31 @@ Each Orca tier organizes 13 specialized `Q4_K_M.gguf` pods around a single dynam
 ## 🍓 Edge & Hardware Support
 
 Because `nio-xs` compiles natively for `x86_64` and `aarch64` (`ARM64`) with **`~582 MB` Host RAM** for `Orca Nano` (`380 MB/pod`), Orca runs completely offline across **Raspberry Pi 4 / Pi 5**, **CPU-only laptops & desktops** (Linux, macOS, Windows), and **workstations**.
+
+---
+
+## ⚡ Orca XS (`13× 135M Q4_K_M` — Edge & CLI Companion Fleet)
+
+**Orca XS** aligns the `135M` (`30L`, `100.6 MiB/pod`, `~1.3 GB` total disk, `~333 MB` active RAM, `~40+ w/s` CPU) fleet with the 13-pod `Orca S` / `Nano` topology. It is intentionally designed as an **ultra-fast edge, CLI, and lightweight reasoning companion** — not a competitive algorithmic coding tier (use **`Orca S`** or **`Orca Nano`**+ for HumanEval/MBPP-grade coding).
+
+### What Orca XS (`13× 135M`) Can Do vs. Cannot Do
+
+| Category | ✅ Can Do (Recommended Use Cases) | ❌ Cannot Do (Use `Orca S` / `Nano` / `Mini` Instead) |
+| :--- | :--- | :--- |
+| **CLI, Git & Ops** | Fast Linux, Git, Docker, and shell one-liners, flags, and troubleshooting steps (`pod-4`) | Complex multi-service production debugging or large Terraform/Ansible orchestration |
+| **Simple Scripts & Snippets** | Short single-function helpers, regex/JSON/SQL transforms, and boilerplate (`pod-0`–`pod-3`) | Multi-file software engineering or competitive HumanEval/MBPP algorithm synthesis |
+| **Docs, Q&A & Explanations** | Plain-English technical summaries, READMEs, and quick Q&A (`pod-5`) | Deep multi-document synthesis or long-context (`> 2K` token) codebase analysis |
+| **Structured Reasoning** | Concise `<think>` breakdowns for architecture trade-offs, security audits, test ideas, and algorithm invariants (`reasoner`, `architect`, `algo-reasoner`, `security-reasoner`, `test-reasoner`) | Reliable multi-round autonomous repair on hard algorithmic benchmarks (`Orca S`+) |
+| **Speed & Footprint** | `~40+ w/s` on CPU laptops/ARM64 at `~333 MB` active RAM (`1` pod at a time + Web Scout / Guard) | High-accuracy coding benchmarks — `135M` capacity is the hard ceiling |
+
+#### Sample Prompts
+- `nioxs orca-xs "How do I squash my last 3 git commits safely?"` → routes to `pod-4` (fast Git/CLI guidance)
+- `nioxs orca-xs --pod security-reasoner "Audit this SQL query for injection: cursor.execute(f'SELECT * FROM users WHERE id = {user_id}')"` → hazard audit + hardened fix
+- `nioxs orca-xs "Summarize the difference between TCP and UDP in 4 bullets"` → routes to `pod-5` (crisp plain-English summary)
+
+#### Real-World Use Cases
+- **Low-RAM Laptops & ARM64 Edge Nodes:** Fast `~40+ w/s` CLI/Git/Docker assistant and `<think>` sanity-checker at `~333 MB` RAM.
+- **Fast First-Pass Triage:** Instant security/architecture/test checklists before escalating heavy coding tasks to `Orca S` or `Orca Nano`.
 
 ---
 
