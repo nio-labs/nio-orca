@@ -185,6 +185,41 @@ nioxs orca-omni --think "Implement topological_sort(n, edges) with cycle detecti
             <li><strong>CPU-Only Laptops &amp; Desktops (Linux / macOS / Windows):</strong> Run <code>Orca Nano</code>, <code>Orca Mini</code> (~1.8 GB RAM), and <code>Orca Omni</code> natively on CPU with no GPU required.</li>
           </ul>
         </section>
+        <!-- 6. ORCA XXS 15L -->
+        <section id="orca-xxs" class="doc-section">
+          <h2>6. Orca XXS (<code>15L Q4_K_M</code> — <code>&lt; 80 MB</code> Peak RSS)</h2>
+          <p>For ultra-constrained devices (IoT boards, Raspberry Pi Zero, legacy hardware), <strong>Orca XXS (<code>15L Q4_K_M</code>)</strong> prunes <code>SmolLM2-135M-Instruct</code> by 50% (<code>~81.6M</code> params, <code>63.78 MiB</code> per pod, <code>~386 MiB</code> total disk) and runs <strong>1 pod at a time sequentially</strong> in native Zig <code>nioxxs</code> (<code>70.7–78.9 MB</code> Peak RSS, <code>~1.0–2.5s</code> per call).</p>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Category</th><th>&#x2705; Can Do</th><th>&#x274C; Cannot Do (Use <code>Orca Nano</code>+ Instead)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Small Decisions &amp; Planning</strong></td><td>Pros/cons lists, 3–5 bullet plans, troubleshooting checklists (<code>reasoner</code>)</td><td>Deep strategic planning or multi-step chain-of-thought math</td></tr>
+                <tr><td><strong>Simple Questions &amp; Q&amp;A</strong></td><td>Everyday concise Q&amp;A and quick definitions (<code>general</code>)</td><td>Live web facts or guaranteed recall of obscure trivia</td></tr>
+                <tr><td><strong>Explanations &amp; Summaries</strong></td><td>Plain-English concepts &amp; crisp bullet summaries (<code>explain-docs</code>)</td><td>Multi-page PDF/log dumps (edge context is <code>max_length=320</code>)</td></tr>
+                <tr><td><strong>Writing &amp; Editing</strong></td><td>Grammar fixes, tone cleanup, short email/message drafts (<code>writing-edit</code>)</td><td>Long-form essays or multi-page technical specs</td></tr>
+                <tr><td><strong>CLI &amp; Ops Commands</strong></td><td>Quick Linux, Git, and Docker one-liners &amp; checklists (<code>ops-cli</code>)</td><td>Multi-service production debugging or complex IaC</td></tr>
+                <tr><td><strong>Coding &amp; SQL</strong></td><td><em>Intentionally dropped in 15L</em></td><td>Python/Rust/TS synthesis, HumanEval/MBPP, complex SQL</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Sample Prompts</h3>
+          <ul>
+            <li><strong>Can Do:</strong> <code>nioxxs orca-xxs "Should I use SQLite or PostgreSQL for a small local app? Give pros and cons."</code> (<code>reasoner</code> &rarr; <code>general</code>)</li>
+            <li><strong>Can Do:</strong> <code>nioxxs orca-xxs "What is a reverse proxy in simple terms?"</code> (<code>explain-docs</code>)</li>
+            <li><strong>Can Do:</strong> <code>nioxxs orca-xxs "Fix grammar and make this polite: 'hey send me the report asap i need it today'"</code> (<code>writing-edit</code>)</li>
+            <li><strong>Can Do:</strong> <code>nioxxs orca-xxs "How do I find all .log files larger than 50MB in /var/log?"</code> (<code>ops-cli</code>)</li>
+            <li><strong>Cannot Do:</strong> Multi-file Rust/Python code synthesis, complex 4-join SQL queries, 20-page log analysis, or live stock/news queries.</li>
+          </ul>
+          <h3>Real-World Use Cases</h3>
+          <ul>
+            <li><strong>Raspberry Pi Zero &amp; <code>256–512 MB</code> IoT Boards:</strong> Offline Linux/Git/Docker command helper and troubleshooting checklists without OOM.</li>
+            <li><strong>Air-Gapped / Travel Laptops:</strong> Fast everyday Q&amp;A and plain-English explanations with zero internet.</li>
+            <li><strong>Tiny Containers &amp; Sidecars:</strong> <code>&lt; 80 MB</code> Peak RSS helper for small decisions, grammar cleanup, and status drafts.</li>
+            <li><strong>Legacy Low-RAM Machines:</strong> <code>~1.0–2.5s</code> CPU responses on hardware that cannot fit <code>0.5B–1.5B</code> models.</li>
+          </ul>
+        </section>
       </div>
     </main>
   </div>
