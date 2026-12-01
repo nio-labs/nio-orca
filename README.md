@@ -144,6 +144,12 @@ For ultra-constrained devices (IoT boards, Raspberry Pi Zero, legacy hardware) w
 - `"Read this 20-page PDF log dump and find every memory leak across services"` → exceeds short edge context (`max_length=320`)
 - `"What happened in today's stock market?"` → 100% offline with no live web access
 
+#### Real-World Use Cases
+- **Raspberry Pi Zero & `256–512 MB` IoT Boards:** Run an offline CLI helper for Linux/Git/Docker commands (`ops-cli`) and troubleshooting checklists (`reasoner`) without hitting OOM.
+- **Air-Gapped / Travel Laptops:** Get instant everyday Q&A (`general`) and plain-English technical explanations (`explain-docs`) with zero internet and minimal CPU/battery draw.
+- **Tiny Containers & Sidecars:** Embed a `< 80 MB` Peak RSS assistant (`~386 MiB` total disk) for small decision pros/cons (`reasoner`), grammar/tone cleanup (`writing-edit`), and drafting short status updates.
+- **Legacy Low-RAM Machines:** Run fast `~1.0–2.5s` CPU inference on older hardware that cannot load `0.5B`–`1.5B` models.
+
 ---
 
 ## 📜 License
